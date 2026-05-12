@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Fluxo de Preparação</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f4f4f4;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:30px;
+      color:#333;
+    }
+
+    .workflow-wrapper{
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    .main-title{
+      width:100%;
+      text-align:center;
+      font-size:32px;
+      font-weight:800;
+      color:#563d9c;
+      margin-bottom:20px;
+      margin-top:-15px;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    .workflow-container{
+      width:100%;
+      max-width:1700px;
+      position:relative;
+    }
+
+    /* =========================
+       ROWS
+    ========================== */
+
+    .row{
+      display:flex;
+      align-items:flex-start;
+      gap:36px;
+      position:relative;
+    }
+
+    .bottom-row{
+      margin-top:130px;
+      padding-left:155px;
+    }
+
+    /* =========================
+       STEP WRAPPER
+    ========================== */
+
+    .step-wrapper{
+      display:flex;
+      align-items:flex-start;
+      position:relative;
+      z-index:2;
+    }
+
+    /* =========================
+       START
+    ========================== */
+
+    .start-bubble{
+      background:#563d9c;
+      color:#fff;
+      padding:18px 38px;
+      border-radius:12px;
+      font-size:16px;
+      font-weight:800;
+      text-transform:uppercase;
+      box-shadow:0 6px 18px rgba(0,0,0,0.10);
+      margin-top:5px;
+    }
+
+    /* =========================
+       CARDS
+    ========================== */
+
+    .card{
+      width:230px;
+      min-height:330px;
+      background:#fff;
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:0 8px 24px rgba(0,0,0,0.05);
+      display:flex;
+      flex-direction:column;
+    }
+
+    .card-header{
+      background:#563d9c;
+      color:#fff;
+      height:62px;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      font-size:15px;
+      font-weight:800;
+      text-transform:uppercase;
+    }
+
+    .card-body{
+      padding:20px;
+      font-size:13px;
+      line-height:1.55;
+      flex:1;
+    }
+
+    .card-body ul{
+      padding-left:18px;
+    }
+
+    .card-body li{
+      margin-bottom:14px;
+    }
+
+    /* =========================
+       LINK CHECKLIST
+    ========================== */
+
+    .card-link{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+
+      margin-top:14px;
+
+      color:#40239b;
+      text-decoration:none;
+
+      font-weight:800;
+      font-size:13px;
+
+      width:100%;
+    }
+
+    /* =========================
+       FINALIZAÇÃO
+    ========================== */
+
+    .finalization .card-header{
+      background:#95b56a;
+    }
+
+    /* =========================
+       PRAZOS
+    ========================== */
+
+    .prazos{
+      border:2px solid #e14d42;
+      min-height:330px;
+      width:250px;
+    }
+
+    .prazos .card-header{
+      background:#fff;
+      color:#e14d42;
+      font-size:18px;
+    }
+
+    .prazos .card-body ul{
+      list-style:none;
+      padding-left:0;
+    }
+
+    .prazos .card-body li{
+      position:relative;
+      padding-left:22px;
+      font-weight:700;
+      margin-bottom:24px;
+    }
+
+    .prazos .card-body li::before{
+      content:"✓";
+      position:absolute;
+      left:0;
+      top:0;
+    }
+
+    .prazos span{
+      display:block;
+      font-weight:400;
+      margin-top:3px;
+    }
+
+    /* =========================
+       SETAS
+    ========================== */
+
+    .arrow{
+      margin-top:120px;
+      font-size:24px;
+      color:#444;
+    }
+
+    /* =========================
+       LINHA SVG
+    ========================== */
+
+    .connector-svg{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:760px;
+      pointer-events:none;
+      overflow:visible;
+      z-index:1;
+    }
+
+    /* =========================
+       RESPONSIVO
+    ========================== */
+
+    @media(max-width:1400px){
+
+      .row{
+        flex-direction:column;
+        align-items:center;
+      }
+
+      .bottom-row{
+        margin-top:60px;
+        padding-left:0;
+      }
+
+      .connector-svg{
+        display:none;
+      }
+
+      .arrow{
+        transform:rotate(90deg);
+        margin:12px 0;
+      }
+
+      .step-wrapper{
+        margin-left:0 !important;
+      }
+
+      .card{
+        width:100%;
+        max-width:450px;
+        min-height:auto;
+      }
+
+      .main-title{
+        font-size:24px;
+        line-height:1.3;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="workflow-wrapper">
+
+    <h1 class="main-title">
+      Fluxo de Manutenção/Preparação de Seminovos
+    </h1>
+
+    <div class="workflow-container">
+
+      <!-- =========================
+           PRIMEIRA LINHA
+      ========================== -->
+
+      <div class="row">
+
+        <!-- INÍCIO -->
+
+        <div class="step-wrapper">
+
+          <div class="start-bubble">
+            INÍCIO
+          </div>
+
+          <div class="arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        </div>
+
+        <!-- PASSO 1 -->
+
+        <div class="step-wrapper">
+
+          <div class="card">
+
+            <div class="card-header">
+              PASSO 1
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+                <li>
+                  Avaliador/preparador recebe o veículo para destinado para estoque
+                </li>
+              </ul>
+
+            </div>
+
+          </div>
+
+          <div class="arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        </div>
+
+        <!-- PASSO 2 -->
+
+        <div class="step-wrapper">
+
+          <div class="card">
+
+            <div class="card-header">
+              PASSO 2
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+
+                <li>
+                  Avaliador/preparador preenche o checklist de manutenção (impresso)
+                </li>
+
+                <li>
+                  Entregar checklist ao consultor técnico
+                </li>
+
+              </ul>
+
+              <a href="#"
+                 class="card-link">
+
+                Clique aqui para abrir o Checklist
+
+              </a>
+
+            </div>
+
+          </div>
+
+          <div class="arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        </div>
+
+        <!-- PASSO 3 -->
+
+        <div class="step-wrapper">
+
+          <div class="card">
+
+            <div class="card-header">
+              PASSO 3
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+
+                <li>
+                  Consultor abre OS com base no que foi solicitado no checklist mais a revisão mecânica
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <div class="arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        </div>
+
+        <!-- PASSO 4 -->
+
+        <div class="step-wrapper">
+
+          <div class="card">
+
+            <div class="card-header">
+              PASSO 4
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+
+                <li>
+                  Veículo é encaminhado ao mecênico para revisão dos ítens necessários
+                </li>
+
+                <li>
+                  Mecânico monta o orçamento e encaminha ao consultor técnico
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <div class="arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        </div>
+
+        <!-- PASSO 5 -->
+
+        <div class="step-wrapper">
+
+          <div class="card">
+
+            <div class="card-header">
+              PASSO 5
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+
+                <li>
+                  Consultor técnico encaminha ao setor de peças a solicitação da cotação de peças
+                  (via e-mail com cópia para os envolvidos no processo)
+                </li>
+
+                <li>
+                  Assistente de peças monta os valores das peças orçadas pelo mecânico
+                  e envia ao Gestor e aos envolvidos via e-mail
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =========================
+           LINHA
+      ========================== -->
+
+      <svg class="connector-svg">
+
+        <path
+          d="
+            M 1485 335
+            L 1485 430
+            L 125 430
+            L 125 560
+            L 165 560
+          "
+          fill="none"
+          stroke="#4c4c4c"
+          stroke-width="5"
+          stroke-linecap="square"
+          stroke-linejoin="miter"
+        />
+
+        <polygon
+          points="150,548 175,560 150,572"
+          fill="#4c4c4c"
+        />
+
+      </svg>
+
+      <!-- =========================
+           SEGUNDA LINHA
+      ========================== -->
+
+      <div class="row bottom-row">
+
+        <!-- PASSO 6 -->
+
+        <div class="step-wrapper">
+
+          <div class="card">
+
+            <div class="card-header">
+              PASSO 6
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+
+                <li>
+                  Gestor da loja avalia o orçamento e autoriza ou corta algum item e responde o email
+                </li>
+
+                <li>
+                  Assistente de peças insere o orçamento do Docusing para a assinatura do Gestor da loja,
+                  após a assinatura as peças são compradas
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <div class="arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        </div>
+
+        <!-- PASSO 7 -->
+
+        <div class="step-wrapper">
+
+          <div class="card">
+
+            <div class="card-header">
+              PASSO 7
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+
+                <li>
+                  Quando as peças chegarem o setor de peças encaminha ao consultor
+                  que por sua vez coloca o veículo em serviço
+                </li>
+
+                <li>
+                  Após o término do serviço mecânico o preparador/consultor encaminha
+                  o veículo para chapeação/pintura quando houver e para polimento
+                  e higienização quando houver
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <div class="arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        </div>
+
+        <!-- PASSO 8 -->
+
+        <div class="step-wrapper">
+
+          <div class="card">
+
+            <div class="card-header">
+              PASSO 8
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+
+                <li>
+                  Veículo chega da chapeação, é encaminhado para polimento e após todos os serviços realizados é feita a higienização.
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+          <div class="arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        </div>
+
+        <!-- FINALIZAÇÃO -->
+
+        <div class="step-wrapper">
+
+          <div class="card finalization">
+
+            <div class="card-header">
+              FINALIZAÇÃO
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+
+                <li>
+                  Veículo entregue para os preparadores/avaliadores alocarem no estoque
+                  da sua loja e proceder com as fotos
+                </li>
+
+                <li>
+                  Após as fotos feitas preparador/avaliador envia as fotos no grupo de FOTOS
+                </li>
+
+                <li>
+                  Assistente de Marketing faz a insersão das fotos no site da San Marino e nas plataformas
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- PRAZOS -->
+
+        <div class="step-wrapper">
+
+          <div class="card prazos">
+
+            <div class="card-header">
+              PRAZOS
+            </div>
+
+            <div class="card-body">
+
+              <ul>
+
+                <li>
+                  Orçamento mecânico:
+                  <span>em média 3 dias úteis</span>
+                </li>
+
+                <li>
+                  Preparação estética:
+                  <span>em média de 5 dias úteis</span>
+                </li>
+
+              </ul>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
